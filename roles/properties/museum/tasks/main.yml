@@ -9,49 +9,10 @@
     - zlib1g
     - zlib1g-dev
     - libssl-dev
+    - nginx
+    - nginx-extras
     state: present
     update_cache: yes
-
-# Install nginx with fancyindex: https://github.com/aperezdc/ngx-fancyindex?tab=readme-ov-file#building
-- name: Download the latest version of Nginx source
-  get_url:
-    url: http://nginx.org/download/nginx-{{ nginx_version }}.tar.gz
-    dest: /tmp/nginx-{{ nginx_version }}.tar.gz
-  check_mode: false
-
-- name: Extract Nginx source
-  unarchive:
-    src: /tmp/nginx-{{ nginx_version }}.tar.gz
-    dest: /tmp
-    remote_src: yes
-  check_mode: false
-
-- name: Download ngx-fancyindex module
-  git:
-    repo: https://github.com/aperezdc/ngx-fancyindex.git
-    dest: /tmp/ngx-fancyindex
-  check_mode: false
-
-# We use self signed SSL certs, so --with-http_ssl_module is needed
-# default user is nobody
-- name: Compile and install Nginx with ngx-fancyindex
-  shell: |
-    cd /tmp/nginx-{{ nginx_version }}
-    ./configure --user=www-data --group=www-data --with-http_ssl_module --add-module=/tmp/ngx-fancyindex
-    make
-    make install
-  args:
-    chdir: /tmp
-    creates: /usr/local/nginx/sbin/nginx
-  check_mode: false
-
-# Make `nginx` available in Terminal
-- name: Make nginx available in PATH
-  file:
-    src: /usr/local/nginx/sbin/nginx
-    dest: /usr/bin/nginx
-    state: link
-  check_mode: false
 
 - name: Create the SSL Certificate
   include_role:
@@ -61,25 +22,6 @@
   command: openssl dhparam -out /etc/ssl/certs/dhparam.pem 4096
   args:
     creates: /etc/ssl/certs/dhparam.pem
-
-- name: Set permissions for Nginx temp directory
-  file:
-    path: /usr/local/nginx
-    state: directory
-    mode: "755"
-    owner: www-data
-    group: www-data
-
-- name: Set permissions for Nginx logs directory
-  file:
-    path: "{{ item }}"
-    state: directory
-    mode: "755"
-    owner: www-data
-    group: www-data
-  loop:
-    - /usr/local/nginx/logs
-    - /var/log/nginx
 
 - name: Set permissions for ssl certs
   file:
@@ -91,36 +33,10 @@
     - /etc/ssl/certs/php-self-signed.key
     - /etc/ssl/certs/php-self-signed.crt
 
-- name: Create Nginx systemd service file
-  template:
-    dest: /etc/systemd/system/nginx.service
-    src: templates/nginx.service
-    mode: "644"
-
-- name: Reload systemd daemon
-  command: systemctl daemon-reload
-
-- name: Create sites-enabled directory
-  file:
-    state: directory
-    dest: /usr/local/nginx/conf/sites-enabled
-    mode: "755"
-    owner: www-data
-    group: www-data
-
 - name: Add museum nginx config file
   template:
     src: templates/museumweb.conf
-    dest: /usr/local/nginx/conf/sites-enabled/default
-  notify: reload nginx
-
-- name: Include museum config in nginx.conf
-  blockinfile:
-    path: /usr/local/nginx/conf/nginx.conf
-    block: |
-      include /usr/local/nginx/conf/sites-enabled/*;
-    insertafter: '^http\s*{'
-    state: present
+    dest: /etc/nginx/sites-enabled/default
   notify: reload nginx
 
 - name: start nginx
