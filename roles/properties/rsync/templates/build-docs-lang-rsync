@@ -3,6 +3,8 @@
 echo "Building for " $1
 date
 
+cd {{ rsync_repositories_dir }}/phpdoc-git/$1 || exit 1
+
 echo "Removing old dirs"
 rm -rf html php output
 date

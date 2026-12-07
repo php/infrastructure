@@ -13,7 +13,7 @@ assertUpToDateRepo() {
     if [ ! -d $BASE_DIR/$1 ]; then
         git clone https://github.com/php/doc-$2.git $BASE_DIR/$1
     fi
-    git -C $BASE_DIR/$1 fetch origin && git -C $BASE_DIR/$1 reset --hard origin/master > /var/log/git-fetch-$i.log 2>&1
+    git -C $BASE_DIR/$1 fetch origin && git -C $BASE_DIR/$1 reset --hard origin/$3 > /var/log/git-fetch-$1.log 2>&1
 }
 
 langs=`php{{ php_version }} -r 'include "{{ rsync_mirrors_dir }}/php-www-web/include/languages.inc"; echo implode( " ", array_keys( $ACTIVE_ONLINE_LANGUAGES ) );'`;
@@ -23,20 +23,25 @@ if [ ! -d $BASE_DIR ]; then
 fi
 
 # Update the core module it self
-assertUpToDateRepo doc-base base
+assertUpToDateRepo doc-base base master
 
 # All translations depend on english being up2date
-assertUpToDateRepo en en
+assertUpToDateRepo en en master
 
 cd $BASE_DIR
 
 for i in $langs; do
   # Update the translation files
-  assertUpToDateRepo $i $i
+  assertUpToDateRepo $i $i master
   /bin/bash /local/systems/build-docs-lang-rsync $i >/var/log/build-docs-lang-rsync-$i.log 2>&1
   # Copy logs to web property
   cp /var/log/build-docs-lang-rsync-$i.log {{ rsync_mirrors_dir }}/docweb/www/logs/
 done
+
+# Third-party extension docs, served at /manual/extensions/
+assertUpToDateRepo extensions extensions main
+/bin/bash /local/systems/build-docs-extensions-rsync >/var/log/build-docs-extensions-rsync.log 2>&1
+cp /var/log/build-docs-extensions-rsync.log {{ rsync_mirrors_dir }}/docweb/www/logs/
 
 # Build manual lookup db
 php{{ php_version }} /local/systems/gen-phpweb-sqlite-db.php {{ rsync_mirrors_dir }}/php-www-web/backend/manual-lookup.sqlite {{ rsync_mirrors_dir }}/php-www-web/public /manual >/var/log/gen-phpweb-sqlite-db.log

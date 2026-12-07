@@ -49,6 +49,7 @@
     dest: /local/systems/
     mode: "755"
   loop:
+    - build-docs-extensions-rsync
     - build-docs-lang-rsync
     - build-docs-rsync
     - gen-phpweb-sqlite-db.php
