@@ -7,3 +7,6 @@ admins:
   - name: svpernova09
     pubkeys:
       - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO7y4ECImJ/VCAa8xdZS7kuvVrlJ+g+tRl7wY3SXiLo0
+  - name: kassner
+    pubkeys:
+      - ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBGu4Sv/0jPV1ArYIuCPmrS7gTEuroqt897Xim5wGvvCtOklQDnY7kUKlNBMaAollPAkL7ODI9XONEVj218OBRYdEWKYAcawiMYjIJEHD5xnp3Aw9tmzrpamIX4vr9xoh3Q== kassner@php.net
