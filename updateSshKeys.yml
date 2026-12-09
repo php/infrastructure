@@ -1,0 +1,49 @@
+# This playbook adds a release-manager user with the given name to the downloads machine.
+# It creates a linux user, adds it to release-manager group and puts the ssh key to downloads and jumphosts.
+# The Google Authenticator file is only put to the jumphosts.
+
+# The parameters `username` and `path_to_google_auth` are required.
+# Usage:
+# ansible-playbook updateSshKeys.yml
+
+- hosts:
+  - service
+
+  become: yes
+  become_user: root
+
+  tasks:
+    - name: Create a linux user and add it to sudo group
+      user:
+        name: "{{ item.name }}"
+        create_home: yes
+        state: present
+        groups: sudo
+        append: yes
+        shell: /bin/bash
+      loop: "{{ admins }}"
+
+    - name: Copy admin's ssh-keys
+      include_role:
+        name: add_ssh_key
+      vars:
+        username: "{{ item.name }}"
+      loop: "{{ admins }}"
+
+- hosts:
+  - jumphost
+  - static
+
+  become: yes
+  become_user: root
+
+  tasks:
+    - name: Copy release manager's ssh-keys
+      include_role:
+        name: add_ssh_key
+      vars:
+        username: "{{ item | basename }}"
+      loop: "{{ query('fileglob', 'roles/add_ssh_key/templates/ssh_keys/*') }}"
+      loop_control:
+        label: "{{ item | basename }}"
+  

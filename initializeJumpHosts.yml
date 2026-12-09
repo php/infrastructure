@@ -36,7 +36,6 @@
       name: add_ssh_key
     vars:
       username: "{{ item.name }}"
-      pubkeys: "{{ item.pubkeys }}"
 
 
 # Install Google Authenticator and copy GA file on jumphosts

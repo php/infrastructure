@@ -73,7 +73,6 @@
       name: add_ssh_key
     vars:
       username: "{{ item.name }}"
-      pubkeys: "{{ item.pubkeys }}"
 
   - name: Disable root login
     lineinfile:

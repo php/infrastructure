@@ -2,12 +2,12 @@
 # The parameter `username` is required
 # If no pubkeys are passed, the role looks at the templates folder of this role
 
-- name: Add user - check google auth path param
+- name: "Add user: check username param"
   fail:
     msg: Please provide a username for the new user
   when: username is undefined
 
-- name: Check if users ssh_key exists in repo
+- name: "Check if user {{username}}'s ssh_key exists in repo"
   stat:
     path: "{{ role_path }}/templates/ssh_keys/{{ username }}"
   delegate_to: localhost
@@ -15,12 +15,12 @@
   vars:
     ansible_become: false
 
-- name: Fail if there is no ssh_key for the new user
+- name: "Fail if there is no ssh_key for {{ username }}"
   fail:
-    msg: Please add the user's public ssh key to roles/add_ssh_key/templates/ssh_keys!
+    msg: "Please add the user's public ssh key to roles/add_ssh_key/templates/ssh_keys/{{ username }}!"
   when: (pubkeys is not defined) and (not ssh_key.stat.exists)
 
-- name: create ssh folder
+- name: Create ssh folder
   file:
     state: directory
     dest: /home/{{ username }}/.ssh
@@ -45,4 +45,3 @@
     mode: "600"
     content: "{{ pubkeys | join('\n') }}"
   when: pubkeys is defined
-
