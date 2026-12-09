@@ -14,6 +14,10 @@
   remote_user: root
 
   tasks:
+  - name: Install common software and configuration
+    include_role:
+      name: install_common_software
+
   - name: Configure sudoers
     copy:
       dest: /etc/sudoers.d/20-sudo-password
