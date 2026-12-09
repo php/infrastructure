@@ -7,8 +7,8 @@
   when: (path_to_google_auth is undefined) or (username is undefined)
 
 - name: Check if path_to_google_auth exists
-  local_action:
-    module: stat
+  delegate_to: localhost
+  stat:
     path: "{{ path_to_google_auth }}"
   register: path_to_google_auth_exists
   vars:
