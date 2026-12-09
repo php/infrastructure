@@ -14,6 +14,11 @@
   remote_user: root
 
   tasks:
+  - name: Configure sudoers
+    copy:
+      dest: /etc/sudoers.d/20-sudo-password
+      content: "%sudo ALL=(ALL) NOPASSWD: ALL"
+
   - name: Create a linux user and add it to sudo group
     user:
       name: "{{ item.name }}"
@@ -23,12 +28,6 @@
       append: yes
       shell: /bin/bash
     loop: "{{ admins }}"
-
-  # Allow members of group sudo to execute any command without specifying their password
-  - name: Configure sudoers
-    copy:
-      dest: /etc/sudoers.d/20-sudo-password
-      content: "%sudo ALL=(ALL) NOPASSWD: ALL"
 
   - name: Copy admin's ssh-keys
     loop: "{{ admins }}"
