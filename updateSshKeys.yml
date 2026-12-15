@@ -8,6 +8,7 @@
 
 - hosts:
   - service
+  - rsync
 
   become: yes
   become_user: root
