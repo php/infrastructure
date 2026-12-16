@@ -12,6 +12,7 @@
   vars:
     bunny_purge_urls:
       - "https://www.php.net/pre-release-builds.php*"
+      - "https://www.php.net/support.php"
 
 - name: Create a cron job to run every 5 minutes
   cron:
