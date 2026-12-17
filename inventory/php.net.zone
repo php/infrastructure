@@ -64,9 +64,7 @@ news			IN CNAME lists.php.net.
 news-web		IN CNAME news-web-internal-php-net.b-cdn.net.
 
 ; PEAR
-pear-origin		IN CNAME euk3.php.net.
-pear	 		IN CNAME pear-origin.php.net.
-download.pear        IN CNAME euk3.php.net.
+pear                 IN CNAME pear-internal-php-net.b-cdn.net.
 
 ; PECL
 pecl			IN CNAME pecl-internal-php-net.b-cdn.net.
@@ -200,11 +198,12 @@ bugs.internal         IN CNAME service6-ams.internal.php.net.
 main.internal         IN CNAME service6-ams.internal.php.net.
 pecl.internal         IN CNAME service6-ams.internal.php.net.
 
-; Service 7: Doc, Downloads, People, Shared, QA, Talks, Windows, and WWW
+; Service 7: Doc, Downloads, PEAR (archive), People, Shared, QA, Talks, Windows, and WWW
 service7-ams.internal IN A 178.62.194.53
 ;                      IN AAAA 2a03:b0c0:2:f0:0:1:a983:a001
 doc.internal          IN CNAME service7-ams.internal.php.net.
 downloads.internal    IN CNAME service7-ams.internal.php.net.
+pear.internal         IN CNAME service7-ams.internal.php.net.
 people.internal       IN CNAME service7-ams.internal.php.net.
 shared.internal       IN CNAME service7-ams.internal.php.net.
 qa.internal           IN CNAME service7-ams.internal.php.net.

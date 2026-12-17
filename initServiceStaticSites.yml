@@ -23,6 +23,7 @@
         - doc
         - downloads
         - gtk
+        - pear
         - people
         - qa
         - shared
@@ -59,6 +60,9 @@
     - role: properties/people
       tags:
         - people
+    - role: properties/pear
+      tags:
+        - pear
     - role: properties/qa
       tags:
         - qa

@@ -1,0 +1,18 @@
+- name: Create local directory to store pear content
+  file:
+    state: directory
+    dest: "{{ pear_docroot }}"
+    mode: "755"
+
+- name: Copy update-pear script to the server
+  template:
+    src: templates/update-pear
+    dest: /local/systems/update-pear
+    mode: "700"
+
+- name: Create a cron job to run daily
+  cron:
+    name: Run update-pear daily
+    special_time: daily
+    job: /local/systems/update-pear
+

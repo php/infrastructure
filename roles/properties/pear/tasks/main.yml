@@ -1,0 +1,23 @@
+# This role sets up the property pear.php.net with Apache together with the php module
+# It uses self-signed SSL certs
+
+- name: Add Apache config for pear.php.net
+  template:
+    src: templates/{{ pear_config_file }}
+    dest: "/etc/apache2/sites-available/{{ pear_config_file }}"
+  notify: reload apache
+
+- name: Enable config file
+  shell: "a2ensite {{ pear_config_file }}"
+  args:
+    creates: "/etc/apache2/sites-enabled/{{ pear_config_file }}"
+  notify: reload apache
+
+- name: Ensure Apache is started and enabled
+  service:
+    name: apache2
+    state: started
+    enabled: yes
+
+- include_tasks: deploy.yml
+

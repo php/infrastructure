@@ -1,0 +1,2 @@
+#!/bin/sh
+rsync -azC --timeout=600 --delete --delete-after {{ rsync_address }}::php-pear-web-archive {{ pear_docroot }}

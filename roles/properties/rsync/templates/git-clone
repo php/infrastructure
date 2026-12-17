@@ -20,6 +20,7 @@ git clone https://github.com/php/web-master.git php-main-web
 git clone https://github.com/php/web-master.git php-master-web
 git clone https://github.com/php/web-news.git php-news-web
 git clone https://github.com/php/web-people.git php-people-web
+git clone https://github.com/php/web-pear-archive.git php-pear-web-archive
 git clone https://github.com/php/web-shared.git php-shared
 git clone https://github.com/php/web-wiki.git php-wiki
 git clone https://github.com/php/web-qa.git qaweb

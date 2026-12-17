@@ -1,0 +1,7 @@
+property: "pear"
+
+pear_domain: "{{ property }}.{{ domain }}"
+pear_domain_alias: "{{ property }}-archive.{{ internal_domain}} *.{{ property }}.{{ internal_domain }} {{ property }}.{{ internal_domain }}"
+
+pear_docroot: "{{ common_doc_root }}/{{ shared_domain }}"
+pear_config_file: "{{ property }}.{{ domain }}.conf"
