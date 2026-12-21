@@ -94,6 +94,6 @@
   cron:
     name: Build docs rsync
     minute: "7"
-    hour: "*/2"
+    hour: "*"
     job: /local/systems/build-docs-rsync
     user: root
